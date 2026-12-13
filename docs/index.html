@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>House Price Prediction (India) · Sumit Dendage</title>
+<meta name="description" content="Regression models that estimate house prices from 22 property features, trained on 14,620 Indian housing sales.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏠</text></svg>">
+<link rel="stylesheet" href="showcase.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="top"><a class="brand" href="https://github.com/SumitDendage/House-Price-Prediction-">SumitDendage/House-Price-Prediction-</a><div><a href="#charts">Charts</a><a href="#notebooks">Notebooks</a><a href="#about">About</a><a href="#files">Data</a><a href="https://github.com/SumitDendage/House-Price-Prediction-" class="gh">GitHub ↗</a></div></nav>
+    <h1>House Price Prediction (India)</h1>
+    <p class="tagline">Regression models that estimate house prices from 22 property features, trained on 14,620 Indian housing sales.</p>
+    <ul class="tech"><li>Python</li><li>Pandas</li><li>Matplotlib</li><li>Seaborn</li><li>scikit-learn</li></ul>
+    <div class="stats"><div class="stat"><span>Sales</span><strong>14,620</strong></div><div class="stat"><span>Features</span><strong>22</strong></div><div class="stat"><span>Linear Regression R²</span><strong>0.94</strong></div><div class="stat"><span>Notebooks</span><strong>1</strong></div><div class="stat"><span>Charts</span><strong>6</strong></div></div>
+  </div>
+</header>
+<main class="wrap">
+  
+  <section id="charts"><h2>Charts from the analysis</h2><p class="sub">Rendered from the notebook outputs. Click a chart to enlarge it.</p><div class="gallery"><figure><a href="charts/updated-house-price-prediction-1.png"><img src="charts/updated-house-price-prediction-1.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure><figure><a href="charts/updated-house-price-prediction-2.png"><img src="charts/updated-house-price-prediction-2.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure><figure><a href="charts/updated-house-price-prediction-3.png"><img src="charts/updated-house-price-prediction-3.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure><figure><a href="charts/updated-house-price-prediction-4.png"><img src="charts/updated-house-price-prediction-4.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure><figure><a href="charts/updated-house-price-prediction-5.png"><img src="charts/updated-house-price-prediction-5.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure><figure><a href="charts/updated-house-price-prediction-6.png"><img src="charts/updated-house-price-prediction-6.png" alt="Notebook chart" loading="lazy"></a><figcaption>&nbsp;</figcaption></figure></div></section>
+  <section id="notebooks"><h2>Notebooks</h2><p class="sub">Full notebooks with code and saved outputs.</p><div class="nbs"><a class="nb" href="notebooks/updated-house-price-prediction.html"><strong>Updated_House_Price_Prediction.ipynb</strong><span>37 cells · 36 code · 6 charts</span><em>Open rendered notebook →</em></a></div></section>
+  <section id="about" class="readme"><h2>About the project</h2><p>Regression models that estimate house prices from 22 property features — size, rooms, condition, grade, location, schools nearby and distance to the airport — using a dataset of 14,620 Indian housing sales.</p>
+<p>
+
+
+</p>
+<h2>Workflow</h2>
+<ol>
+<li><strong>Exploration</strong> – distributions of every feature, a correlation heat-map and a latitude/longitude price map.</li>
+<li><strong>Cleaning</strong> – drop missing values and remove price outliers with the IQR rule (14,620 → 13,859 rows).</li>
+<li><strong>Modelling</strong> – each model is a scikit-learn <code>Pipeline</code> of <code>StandardScaler</code> + regressor, trained on an 80/20 split.</li>
+<li><strong>Tuning</strong> – <code>GridSearchCV</code> (3-fold) over <em>k</em> = 1…10 for K-Nearest Neighbours.</li>
+<li><strong>Evaluation</strong> – R², MAE and RMSE on the test set, plus predicted-vs-actual plots with a fitted line.</li>
+</ol>
+<h2>Results (test set)</h2>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>R²</th>
+<th>MAE</th>
+<th>RMSE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear Regression</td>
+<td>0.94</td>
+<td>35,612</td>
+<td>48,896</td>
+</tr>
+<tr>
+<td>K-Nearest Neighbours</td>
+<td>0.87</td>
+<td>51,399</td>
+<td>73,307</td>
+</tr>
+<tr>
+<td>K-Nearest Neighbours (tuned <em>k</em>)</td>
+<td>0.88</td>
+<td>50,243</td>
+<td>72,401</td>
+</tr>
+<tr>
+<td>Random Forest</td>
+<td>≈1.00</td>
+<td>78</td>
+<td>202</td>
+</tr>
+</tbody>
+</table>
+<p>Linear Regression gives the most trustworthy result. The Random Forest's near-perfect score is too good to be true on real sales data and should be checked for leakage (for example by dropping the <code>id</code> column and scoring with cross-validation) before relying on it.</p>
+<h2>Dataset</h2>
+<p><code>House Price India.csv</code> — 14,620 sales with 23 columns, including bedrooms, bathrooms, living and lot area, floors, waterfront, views, condition, grade, built and renovation year, postal code, latitude/longitude, number of schools nearby, distance from the airport and <strong>Price</strong> (target).</p>
+<h2>Run it</h2>
+<pre><code class="language-bash">git clone https://github.com/SumitDendage/House-Price-Prediction-.git
+cd House-Price-Prediction-
+pip install pandas numpy matplotlib seaborn scikit-learn jupyter
+jupyter notebook Updated_House_Price_Prediction.ipynb
+</code></pre>
+<p><code>root_mean_squared_error</code> needs scikit-learn 1.4 or newer.</p>
+<h2>Author</h2>
+<p><strong>Sumit Dendage</strong> · <a href="https://github.com/SumitDendage">GitHub</a> · <a href="https://www.linkedin.com/in/sumit-dendage-636a50201">LinkedIn</a> · <a href="https://dendagesumitbalkrishna123.medium.com">Medium</a></p></section>
+  <section id="files"><h2>Data</h2><ul class="dl"><li><a href="files/House Price India.csv" download>House Price India dataset (CSV)</a> <span>1.5 MB</span></li></ul></section>
+</main>
+<footer class="wrap"><span>By <a href="https://github.com/SumitDendage">Sumit Dendage</a></span><a href="https://github.com/SumitDendage/House-Price-Prediction-">Source code on GitHub</a></footer>
+</body>
+</html>
