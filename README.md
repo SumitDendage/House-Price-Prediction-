@@ -3,11 +3,12 @@
 Regression models that estimate house prices from 22 property features — size, rooms, condition, grade, location, schools nearby and distance to the airport — using a dataset of 14,620 Indian housing sales.
 
 <!-- live:start -->
+[![Live demo](https://img.shields.io/badge/Live%20demo-sumitdendage--projects.netlify.app%2Fhouse--price--prediction-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://sumitdendage-projects.netlify.app/house-price-prediction/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**Website:** pre-built in [`docs/`](docs/) and ready to publish, see [Deployment](#deployment).
+**Live demo: [sumitdendage-projects.netlify.app/house-price-prediction](https://sumitdendage-projects.netlify.app/house-price-prediction/)**
 
-![Screenshot of the website](docs/screenshot.jpg)
+[![Screenshot of the live site](docs/screenshot.jpg)](https://sumitdendage-projects.netlify.app/house-price-prediction/)
 <!-- live:end -->
 
 ![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
@@ -51,10 +52,9 @@ jupyter notebook Updated_House_Price_Prediction.ipynb
 
 ## Deployment
 
-The website is pre-built as static files in [`docs/`](docs/), so it needs no build step:
+Live at https://sumitdendage-projects.netlify.app/house-price-prediction/, hosted on Netlify together with my other project demos.
 
-- **GitHub Pages:** *Settings → Pages → Deploy from a branch → `main` / `/docs`*. It is then served at https://sumitdendage.github.io/House-Price-Prediction-/
-- **Netlify or any static host:** import the repository; `netlify.toml` already points at `docs/`.
+The site is static files in [`docs/`](docs/) with no build step, so any static host can serve it: `netlify.toml` already points Netlify at `docs/`, and GitHub Pages works with *Settings → Pages → Deploy from a branch → `main` / `/docs`*.
 
 ## Author
 
